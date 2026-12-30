@@ -9,7 +9,7 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   state.readline.prompt();
   state.readline.on("line", async (input) => {
     const words = cleanInput(input);
@@ -29,9 +29,9 @@ export function startREPL(state: State) {
     }
     try {
       const cmd = commands[commandName];
-      cmd.callback(state);
+      await cmd.callback(state);
     } catch (err) {
-      console.log(err);
+      console.log((err as Error).message);
     }
     state.readline.prompt();
   });
