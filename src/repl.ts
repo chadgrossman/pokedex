@@ -19,6 +19,7 @@ export async function startREPL(state: State) {
     }
 
     const commandName = words[0];
+    const args = words.slice(1);
     const commands = state.commands;
     if (!Object.hasOwn(commands, commandName)) {
       console.log(
@@ -29,7 +30,7 @@ export async function startREPL(state: State) {
     }
     try {
       const cmd = commands[commandName];
-      await cmd.callback(state);
+      await cmd.callback(state, ...args);
     } catch (err) {
       console.log((err as Error).message);
     }

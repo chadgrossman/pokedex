@@ -30,7 +30,7 @@ export class PokeAPI {
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
-    const fullURL = `${PokeAPI.baseURL}/location-area/${location}`;
+    const fullURL = `${PokeAPI.baseURL}/location-area/${locationName}`;
     const cached = this.cache.get<Location>(fullURL);
     if (cached !== undefined) {
       return cached;
