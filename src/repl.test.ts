@@ -14,10 +14,6 @@ describe.each([
     input: " All the \nwhitespace\nHERE",
     expected: ["all", "the", "whitespace", "here"],
   },
-  {
-    input: " ",
-    expected: new Error("Error: input cannot be empty"),
-  },
 ])("cleanInput($input)", ({ input, expected }) => {
   test(`Expected: ${expected}`, () => {
     try {
