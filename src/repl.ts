@@ -1,4 +1,5 @@
 import { createInterface } from "readline";
+import { getCommands } from "./commands.js";
 
 export function cleanInput(input: string): string[] {
   const trimInput = input.trim();
@@ -20,7 +21,21 @@ export function startREPL() {
   rl.on("line", async (input) => {
     try {
       const words = cleanInput(input);
-      console.log(`Your command was: ${words[0]}`);
+      const commandName = words[0];
+      const commands = getCommands();
+      if (!Object.hasOwn(commands, commandName)) {
+        console.log(
+          `Unknown command: "${commandName}". Type "help" for a list of commands.`,
+        );
+        rl.prompt();
+        return;
+      }
+      try {
+        const cmd = commands[commandName];
+        cmd.callback(commands);
+      } catch (err) {
+        console.log(err);
+      }
       rl.prompt();
     } catch (err) {
       if (err instanceof Error) {
